@@ -20,20 +20,20 @@ await Promise.all([
 
 const [organizer] = await User.create([
   {
-    name: "Asha Organizer",
-    email: "organizer@demo.com",
+    name: "Gulshn Organizer",
+    email: "gulshan@gamil.com",
     password: "password123",
     role: "organizer",
   },
   {
     name: "Ravi Attendee",
-    email: "user@demo.com",
+    email: "ravi@gamil.com",
     password: "password123",
     role: "user",
   },
   {
     name: "Admin",
-    email: "admin@demo.com",
+    email: "admin@gamil.com",
     password: "password123",
     role: "admin",
   },
@@ -136,6 +136,6 @@ await Event.create(
 );
 
 console.log(
-  "Seeded. Logins (password: password123): organizer@demo.com, user@demo.com, admin@demo.com",
+  "Seeded. Logins (password: password123): gulshan@gmail.com, ravi@gamil.com, admin@demo.com",
 );
 await mongoose.disconnect();

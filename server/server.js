@@ -19,10 +19,7 @@ app.use(
 );
 app.use(
   cors({
-    origin:
-      process.env.CLIENT_URL ||
-      "http://localhost:5173" ||
-      "https://event-management-backend-1lmz.onrender.com",
+    origin: process.env.CLIENT_URL || "http://localhost:5173",
   }),
 );
 app.use(express.json({ limit: "1mb" }));
@@ -49,7 +46,7 @@ if (process.env.NODE_ENV === "production") {
 app.use(notFound);
 app.use(errorHandler);
 
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 8000;
 connectDB()
   .then(() =>
     app.listen(PORT, () =>

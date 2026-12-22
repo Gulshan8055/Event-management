@@ -1,5 +1,5 @@
-import { createContext, useContext, useEffect, useState } from 'react';
-import api from '../api';
+import { createContext, useContext, useEffect, useState } from "react";
+import api from "../api";
 
 const AuthContext = createContext(null);
 export const useAuth = () => useContext(AuthContext);
@@ -9,31 +9,34 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!localStorage.getItem('token')) return setLoading(false);
-    api.get('/auth/me')
+    if (!localStorage.getItem("token")) return setLoading(false);
+    api
+      .get("/auth/me")
       .then((r) => setUser(r.data.user))
-      .catch(() => localStorage.removeItem('token'))
+      .catch(() => localStorage.removeItem("token"))
       .finally(() => setLoading(false));
   }, []);
 
   const authenticate = async (path, body) => {
     const { data } = await api.post(`/auth/${path}`, body);
-    localStorage.setItem('token', data.token);
+    localStorage.setItem("token", data.token);
     setUser(data.user);
     return data.user;
   };
 
-  const login = (email, password) => authenticate('login', { email, password });
-  const register = (form) => authenticate('register', form);
+  const login = (email, password) => authenticate("login", { email, password });
+  const register = (form) => authenticate("register", form);
   const logout = () => {
-    localStorage.removeItem('token');
+    localStorage.removeItem("token");
     setUser(null);
   };
 
-  const isOrganizer = user?.role === 'organizer' || user?.role === 'admin';
+  const isOrganizer = user?.role === "organizer" || user?.role === "admin";
 
   return (
-    <AuthContext.Provider value={{ user, loading, login, register, logout, isOrganizer }}>
+    <AuthContext.Provider
+      value={{ user, loading, login, register, logout, isOrganizer }}
+    >
       {children}
     </AuthContext.Provider>
   );

@@ -12,7 +12,7 @@ import {
 import {
   registerForEvent,
   cancelRegistration,
-} from "../controllers/renn  gistrationController.js";
+} from "../controllers/registrationController.js";
 
 const router = Router();
 const organizer = [protect, authorize("organizer", "admin")];

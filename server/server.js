@@ -17,9 +17,23 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 app.use(
   helmet({ crossOriginResourcePolicy: false, contentSecurityPolicy: false }),
 );
+const allowedOrigins = [
+  "https://event-management-client-jaxxb97cj-gulshan-kunar.vercel.app",
+  "https://event-management-client-flax.vercel.app",
+  "http://localhost:5173",
+];
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || "http://localhost:5173 "|| "https://event-management-client-jaxxb97cj-gulshan-kunar.vercel.app",
+    origin: function (origin, callback) {
+      if (!origin || allowedOrigins.includes(origin)) {
+        callback(null, true);
+      } else {
+        callback(null, false);
+      }
+    },
+    credentials: true,
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
   }),
 );
 app.use(express.json({ limit: "1mb" }));

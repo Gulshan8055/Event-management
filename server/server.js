@@ -19,7 +19,7 @@ app.use(
 );
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || "http://localhost:5173",
+    origin: process.env.CLIENT_URL || "http://localhost:5173 "|| "https://event-management-client-jaxxb97cj-gulshan-kunar.vercel.app",
   }),
 );
 app.use(express.json({ limit: "1mb" }));
